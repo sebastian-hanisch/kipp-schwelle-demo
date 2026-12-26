@@ -172,6 +172,14 @@ def test_verdict_repeat_quadratic_names_plug_in_and_averaging():
     assert "Fehlerquote über Wiederholungen bei wahrem p = 0,50: Einsetzen" in text
 
 
+def test_verdict_repeat_without_any_rise_does_not_claim_non_monotonicity():
+    s = ev.Settings(g=100, kk=100)                                    # Schwelle (100 + 100) / 200 = 1: die Regel wählt nie G, die Fehlerquote ist bei jedem n gleich 0
+    a = ev.analyse_repeat(s)
+    assert a.n_rises == 0 and a.better == "K"
+    text = ev.verdict_repeat(a, s)[1]
+    assert "in keinem Schritt von n auf n + 1" in text and "nicht monoton" not in text
+
+
 def test_verdict_repeat_tie_in_the_true_value_is_a_warning():
     a, s = _repeat(ptrue=0.5, g=160)                                  # Schwelle 130/260 = 1/2: wahres p genau auf der Schwelle
     kind, text = ev.verdict_repeat(a, s)

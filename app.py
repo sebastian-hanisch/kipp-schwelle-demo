@@ -271,7 +271,7 @@ st.markdown("---")
 st.subheader("🔬 Experiment 5: Drei Zustände – Dirichlet-Verteilung")
 st.caption("Ein zweites ausgedachtes Beispiel mit drei Nachfragezuständen: G zahlt 250 / 60 / −150 GE, K zahlt 90 / 50 / 0 GE (unabhängig von G, L, K der Seitenleiste). "
            "Die Wahrscheinlichkeiten der drei Zustände sind aus N Beobachtungen geschätzt (gleichverteiltes Vorab, Dirichlet-Posterior). Der Anteil des dritten Zustands ist der Rest auf 100 %. "
-           "Nach der Modellform ist das dasselbe Ziehverfahren wie bei der Rangakzeptanz von SMAA (Ziehen aus dem Simplex, linearer Wert, zählen; dort Kriteriengewichte, hier Wahrscheinlichkeiten); die dortige Demo ist nicht gelesen und die Gleichheit nicht nachgerechnet.")
+           "Das Vorgehen hat dieselbe Form wie die Rangakzeptanz in der SMAA-Demo: aus einer Dirichlet-Verteilung auf dem Simplex ziehen, linear bewerten, zählen; dort sind es Kriteriengewichte, hier Wahrscheinlichkeiten (die Ziehungen werden dort auf anderem Weg erzeugt).")
 z1, z2, z3 = st.columns(3)
 z1.slider("N: Zahl der Beobachtungen", *bounds("n3_slider"), key="n3_slider", step=10, help="0 heißt: keine Daten, Dirichlet(1, 1, 1).")
 z2.slider("Anteil Zustand 1 (%)", *bounds("pi1_slider"), key="pi1_slider", step=5, help="Anteil der Beobachtungen im ersten Zustand.")
@@ -356,7 +356,7 @@ Der Vorsprung ist in jeder Eingabe linear. Die Breite im Tornado ist daher
 
 $$B_x = \left|\frac{\partial \Delta}{\partial x}\right| \cdot x\,(2h_x), \qquad B_x \, d_x = 2 h_x \,|\Delta|$$
 
-Bei gleichen $h_x$ (und ohne Kappung von $p$ bei 1) ordnet die Kipp-Entfernung also genau umgekehrt zur Breite. Ist G gewählt ($\Delta > 0$) und gilt $G > 0$, $L \ge 0$, $K \ge 0$, so ist $(G+L)\,p > G\,p$, $(1-p)L$ und $K$, und damit hat $p$ die kleinste relative Kipp-Entfernung.
+Bei gleichen $h_x$ (und ohne Kappung von $p$ bei 1) ordnet die Kipp-Entfernung also genau umgekehrt zur Breite. Ist G gewählt ($\Delta > 0$) und gilt $G > 0$, $L \ge 0$, $K \ge 0$, so ist $(G+L)\,p \ge G\,p$ (gleich nur bei $L = 0$), $(G+L)\,p > (1-p)\,L$ und $(G+L)\,p > K$; damit hat keine Eingabe eine kleinere relative Kipp-Entfernung als $p$ (bei $L = 0$ liegt $G$ gleichauf).
 
 **Geschätztes $p$.** Beobachtungen unabhängig, gleiches $p$; Vorab Beta$(a_0, b_0)$, Posterior Beta$(a, b)$ mit $a = k + a_0$, $b = n - k + b_0$. Der Erwartungswert des Vorsprungs ist der Vorsprung beim Posterior-Mittel:
 
@@ -382,7 +382,7 @@ Das Kippgebiet $\Delta < 0$ ist das Dreieck mit den Ecken (0, 0), (15/31, 0) und
 
 **Ziehen ohne Logarithmus.** Beta$(a, b)$ mit ganzzahligen $a, b$ ist die $a$-kleinste von $a + b - 1$ Gleichverteilten, Dirichlet mit ganzzahligen Parametern sind die zusammengefassten Abstände sortierter Gleichverteilter. Die Gleichverteilten kommen aus dem ganzzahligen SplitMix64; bei nicht ganzzahligen Parametern (Jeffreys-Vorab) wird die Umkehrfunktion der Betaverteilung auf Gleichverteilte angewandt.
 
-**Hinweise zur Literatur (nicht im Wortlaut gelesen).** Schwellenwahrscheinlichkeit, Beta-Posterior und Tornado-Diagramm sind Lehrbuchstoff (etwa Clemen/Reilly, *Making Hard Decisions*, Kapitel zur Sensitivitätsanalyse, und Morgan/Henrion, *Uncertainty*, Kapitel 8; gesehen wurden nur Inhaltsverzeichnis bzw. Katalogeintrag). Briggs u. a. 2012 (Value in Health 15(5), 835–842; nur das Abstract gelesen) stellen die probabilistische Sensitivitätsanalyse mit dem Wert der vollkommenen Information dar; Felli/Hazen 1998 (Medical Decision Making 18(1), 95–109; nur eine Zusammenfassung gesehen) unterscheiden die Wahrscheinlichkeit eines Entscheidungswechsels von der Auszahlungsänderung. Alle Formeln und Zahlen dieser Demo sind eigene Rechnung in diesem Modell, bei diesen Parametern.
+**Literatur.** Tornado-Diagramm und Sensitivitätsanalyse nach Clemen/Reilly, *Making Hard Decisions*, Kapitel 5 (gelesen: Vorlesungsfolien dazu von J. R. van Dorp und T. A. Mazzuchi, George Washington University). Beta-Posterior bei Beta-Vorab und das Jeffreys-Vorab Beta(½, ½): A. Gelman u. a., *Bayesian Data Analysis*, 3. Aufl., Kapitel 2. Wert der (teilweisen) vollkommenen Information in einer probabilistischen Sensitivitätsanalyse: M. Strong, J. E. Oakley und A. Brennan, *Medical Decision Making* 2014. Alle Formeln und Zahlen dieser Demo sind eigene Rechnung in diesem Modell, bei diesen Parametern.
         """
     )
 

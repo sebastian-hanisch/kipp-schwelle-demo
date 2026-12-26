@@ -175,7 +175,7 @@ def verdict_threshold(a: ThresholdAnalysis):
         cond_text = (f"Ist K gewählt (Vorsprung unter 0), gilt „p ist immer am nächsten“ nicht: in einer festen Messung mit gelockerter Verteilung der Eingaben ist p dann nur in "
                      f"{pct(c['k_neg'] / c['n_neg'])} von {de_int(c['n_neg'])} Zufallsproblemen die nächste Eingabe.")
     else:
-        cond_text = (f"Relativ zum Basiswert ist p immer am nächsten an der Schwelle, solange G gewählt ist und G > 0, L ≥ 0, K ≥ 0 gilt "
+        cond_text = (f"Relativ zum Basiswert ist p immer am nächsten an der Schwelle, solange G gewählt ist und G > 0, L ≥ 0, K ≥ 0 gilt (bei L = 0 gleichauf mit G) "
                      f"({de_int(c['k_cond'])} von {de_int(c['n_cond'])} Zufallsproblemen dieser Bedingung); ohne diese Bedingung nur in {pct(c['k_p_first'] / c['n_ok'])} "
                      f"von {de_int(c['n_ok'])} Zufallsproblemen (gelockerte Verteilung der Eingaben, feste Messung).")
     if a.chosen == "Gleichstand":
@@ -424,12 +424,17 @@ def verdict_repeat(a: RepeatAnalysis, s: Settings):
     if a.better == "Gleichstand":
         return "warning", (f"Gleichstand: bei wahrem p = {pt} liegt der Vorsprung bei 0 GE, beide Alternativen sind gleich gut; es gibt keine schlechtere Wahl, die Fehlerquote ist 0 und "
                            f"der Verlust 0 GE. Der Kippanteil des Datensatzes (Ziehungen) ist {pct(a.flip)}.")
+    if a.n_rises == 0:
+        steps = f"Die Fehlerquote steigt zwischen n = {C.REPEAT_N_RASTER[0]} und n = {C.REPEAT_N_RASTER[-1]} in keinem Schritt von n auf n + 1."
+    else:
+        when = "um 1 wächst" if a.better == "G" else "gleich bleibt"
+        steps = (f"Die Fehlerquote steigt zwischen n = {C.REPEAT_N_RASTER[0]} und n = {C.REPEAT_N_RASTER[-1]} in {a.n_rises} von {len(C.REPEAT_N_RASTER) - 1} Schritten von n auf n + 1 "
+                 f"(also nicht monoton): Die Mindestzahl hoher Perioden, ab der die Regel G wählt, ist ganzzahlig; ist {a.better} besser, steigt die Quote nur in den Schritten, in denen diese Mindestzahl {when}.")
     base = (f"Wahres p = {pt} (Vorsprung von {a.better} gegen {'K' if a.better == 'G' else 'G'}: {ge(abs(a.delta_true))}), n = {a.n} Beobachtungen je Erhebung: Die Regel „G, wenn das Posterior-Mittel "
             f"über der Schwelle liegt“ wählt in **{pct(a.err)} der Wiederholungen** der Erhebung die schlechtere Alternative (exakt binomial) und kostet im Mittel {ge(a.loss)} je Wiederholung. "
             f"Der Kippanteil des Datensatzes mit {a.k} von {a.n} (Ziehungen aus dem Posterior) ist {pct(a.flip)}: andere Zähleinheit, andere Zahl. "
             f"Bei n = 1 000 liegt die Regel in {pct(a.err_1000)} der Wiederholungen falsch bei {ge(a.loss_1000)} je Wiederholung. "
-            f"Die Fehlerquote steigt zwischen n = {C.REPEAT_N_RASTER[0]} und n = {C.REPEAT_N_RASTER[-1]} in {a.n_rises} von {len(C.REPEAT_N_RASTER) - 1} Schritten von n auf n + 1 "
-            f"(also nicht monoton; Sägezahn, vermutlich durch die Ganzzahligkeit von k, nicht weiter geprüft).")
+            f"{steps}")
     if a.quad is None:
         tail = (f" Bei in p linearer Auszahlung entscheidet allein das Posterior-Mittel {de(a.mean, 3)} (Erwartungswert des Vorsprungs = Vorsprung beim Mittel = {ge(a.delta_mean)}): "
                 f"{a.chosen} wird gewählt.")

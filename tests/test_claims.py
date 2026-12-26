@@ -206,6 +206,18 @@ def test_b14_the_error_rate_is_not_monotone():
     _readme_has("255 von 590 Schritten", "50,44 % (n = 10), 41,43 % (n = 20), 43,91 % (n = 40)")
 
 
+@pytest.mark.parametrize("p_true, better", [(Fr(1, 2), "G"), (Fr(2, 5), "K")])
+def test_b14_the_error_rate_rises_only_where_the_minimal_count_says_so(p_true, better):
+    s = ev.Settings()
+    ns = C.REPEAT_N_RASTER
+    kmin = [Q.rule_threshold_k(n, C.PRIORS[s.prior], s.pstar) for n in ns]
+    err = [_err(p_true, n)[0] for n in ns]
+    assert _err(p_true, ns[0])[2] == better
+    rises = [b - a > 1e-12 for a, b in zip(err, err[1:])]
+    grows = [b == a + 1 for a, b in zip(kmin, kmin[1:])]
+    assert rises == (grows if better == "G" else [not g for g in grows])
+
+
 # --- B15: drei Zustände ---------------------------------------------------------------------------------------------------------------------------------
 
 def test_b15_three_states_table():
