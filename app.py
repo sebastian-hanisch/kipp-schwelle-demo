@@ -90,6 +90,17 @@ Weiter unten: fünf Experimente, der Abschnitt **🚧 Wo die Annahmen enden** un
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kippt-die-entscheidung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Betrieb kann groß bauen oder klein mieten. Groß bringt viel bei hoher Nachfrage und Verlust bei niedriger, klein bringt sicher etwas. Ab einer bestimmten Wahrscheinlichkeit für hohe Nachfrage lohnt sich der große Bau, darunter nicht. Diese Stelle heißt **Schwelle** oder Kipppunkt. Die Demo rechnet sie aus und zeigt, was ein **Tornado-Diagramm** davon sagt: Seine Reihenfolge hängt davon ab, wie weit man jede Zahl verändert. Danach ist die Wahrscheinlichkeit nur noch aus Beobachtungen geschätzt. Die Demo zählt, wie viele der plausiblen Werte jenseits der Schwelle liegen. Das ist ein Maß der Unsicherheit und kein Grund, die Wahl zu ändern. Auszahlungen und Beobachtungen sind ausgedacht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/kippt-die-entscheidung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Entscheidung an der Schwelle", expanded=True):
     st.markdown(
         """
@@ -317,6 +328,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kippt-die-entscheidung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Auszahlungen $G$, $L$ und $K$, die Wahrscheinlichkeit $p$ hoher Nachfrage oder stattdessen $n$ Beobachtungen, davon $k$ mit hoher Nachfrage, und ein Vorab. Gesucht sind die Schwelle $p^*$, bei der die Wahl kippt, die Reihenfolge der Eingaben im Tornado-Diagramm und der Kippanteil $F$ samt dem Verlust $V$.
+
+| Symbol | Bedeutung |
+|---|---|
+| $G$, $L$, $K$ | Auszahlung von G bei hoher Nachfrage, Verlust von G bei niedriger Nachfrage, sichere Auszahlung von K |
+| $p$, $p^*$ | Wahrscheinlichkeit hoher Nachfrage und ihre Schwelle |
+| $\Delta$ | Vorsprung von G gegen K |
+| $d_x$ | relative Kipp-Entfernung der Eingabe $x$ |
+| $h_x$, $B_x$ | halbe Spannweite und Breite des Balkens im Tornado |
+| $n$, $k$ | Beobachtungen, davon mit hoher Nachfrage |
+| $F$, $V$ | Kippanteil und Verlust durch die Unsicherheit über $p$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/kippt-die-entscheidung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind die Auszahlungen $G$, $L$, $K$ (ausgedacht, in GE) und die Wahrscheinlichkeit $p$ hoher Nachfrage; gesucht sind die Schwelle, bei der die Wahl kippt, die Reihenfolge der Eingaben nach ihrem
